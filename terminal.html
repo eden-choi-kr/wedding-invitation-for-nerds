@@ -4,31 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 
-  <title>guest@wedding:~$ ./invite.sh — Anga &amp;&amp; Enge</title>
-  <meta name="description" content="2026년 11월 14일 토요일 오전 11시 별빛웨딩홀 그랜드홀. 김앙아 ♥ 최엥에 결혼합니다." />
+  <title>guest@jinpil❤️jedam:~$ ./invite.sh — Jinpil &amp;&amp; Jedam</title>
+  <meta name="description" content="2027년 5월 15일 토요일 오후 2시 이라운지 서울대점 서울대학교 엔지니어하우스 310동. 최진필 ♥ 김예닮 결혼합니다." />
 
   <!-- 카카오톡과 SNS 공유 미리보기(Open Graph).
        ?v= cache busting은 배포마다 server가 자동으로 붙인다.
        사진을 교체한 뒤에는 카카오 디버거로 다시 스크랩해야 한다. -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="wedding-os 26.11.14 (GNU/Love)" />
+  <meta property="og:site_name" content="wedding-os 2027.05.15 (GNU/Love)" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="marriage: Anga &amp;&amp; Enge" />
-  <meta property="og:description" content="2026년 11월 14일 토요일 오전 11시 별빛웨딩홀 그랜드홀" />
+  <meta property="og:title" content="marriage: Jinpil &amp;&amp; Jedam" />
+  <meta property="og:description" content="2027년 5월 15일 토요일 오후 2시 이라운지 서울대점 서울대학교 엔지니어하우스 310동" />
   <meta property="og:url" content="https://eden-choi-kr.github.io/wedding-invitation-for-nerds/terminal.html" />
   <!-- terminal version 전용 공유 image로, gallery 사진과는 별개다. server가 ?v= cache busting을 붙인다. -->
-  <meta property="og:image" content="https://eden-choi-kr.github.io/wedding-invitation-for-nerds/photos/demo-cover-dev.jpg" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="399" />
-  <meta property="og:image:height" content="358" />
-  <meta property="og:image:alt" content="Anga &amp;&amp; Enge — terminal (ASCII) wedding invitation" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/terminal.css?v=10aad1e8" />
+  <link rel="stylesheet" href="css/terminal.css?v=c891d9ad" />
 </head>
 
 <body>
@@ -37,7 +32,7 @@
   <!-- 상태바 -->
   <div class="statusbar">
     <span class="blink-dot">●</span>
-    <span>guest@wedding:~/invitation$</span>
+    <span>guest@<span id="host">jinpil❤️jedam</span>:~$</span>
     <span class="sb-right">
       <span id="clock">--:--:--</span>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="phosphor 색 전환">P:GREEN</button>
@@ -54,10 +49,11 @@
     <section id="hero">
       <pre class="art banner rv" id="banner"></pre>
       <div class="names rv">
-        <div class="ko">김앙아<span class="amp">♥</span>최엥에</div>
-        <div class="en">Anga Kim &amp;&amp; Enge Choi</div>
+        <div class="ko">최진필<span class="amp">♥</span>김예닮</div>
+        <div class="en">Jinpil Choi &amp;&amp; Jedam Kim</div>
         <div class="ver">WEDDING — RELEASE v1.0.0</div>
-        <div class="when" id="whenLine">2026.11.14 SAT — AM 11:00</div>
+        <div class="when" id="whenLine" data-date="2027-05-15">2027.05.15 SAT — <span id="weddingTime">PM 02:00</span></div>
+        <div class="venue-name">이라운지 서울대점</div>
       </div>
 
       <!-- ASCII 데이트 사진(polaroid). js/terminal.js에서 생성한다. -->
@@ -75,26 +71,27 @@
 
     <!-- 초대 문구 -->
     <section id="invite">
-      <div class="sec">section: <b>invitation — boot/init.S</b></div>
+      <div class="sec">section: <b>invitation — inference.py</b></div>
       <div class="body-text rv">
         <p>
-          서로 다른 <span class="hl">address space</span>에서<br />
-          각자 실행되던 두 <span class="hl">process</span>가<br />
-          이제 같은 <span class="hl">memory</span>를<br />
-          함께 <span class="hl-r">mmap</span> 하기로 했습니다.
+          신랑은 매일 <span class="hl">AI</span>에게<br />
+          다음 <span class="hl">토큰</span>을 예측하는 법을 가르칩니다.
         </p>
         <p>
-          <span class="hl-r">panic</span>이 나는 날엔<br />
-          서로의 <span class="hl">stack</span>을 같이 따라 내려가고<br />
-          좋은 날엔 같은 <span class="hl">clock</span>에 맞춰 뛰며<br />
-          단 하나의 <span class="hl-r">mutex</span>로 평생을 <span class="hl">sync</span> 하겠습니다.
+          그런데 <span class="hl-r">“나랑 결혼할래?”</span> 다음엔<br />
+          딱 한 글자만 나오길 바랐습니다.
         </p>
-        <p class="small">
-          저희의 첫 <span class="hl-r">boot</span>와도 같은 이 순간에<br />
-          귀한 <span class="hl">interrupt</span> 한 번 넣어 주시면<br />
-          <span class="hl">register</span>에 깊이 새겨 간직하겠습니다.
+        <p class="answer"><span class="hl-r">“응.”</span></p>
+        <p>
+          그 한 글자에 담긴 평생의 약속을<br />
+          소중한 분들 앞에서 나누려 합니다.<br />
+          저희의 첫걸음을 함께 축복해 주세요.
         </p>
-        <div class="quote">"두 <span class="hl">pointer</span>가 같은 주소를 가리키기까지,<br />단 한 번의 <span class="hl-r">segfault</span>도 없었습니다."</div>
+        <div class="quote">
+          <span class="hl">&gt;&gt;&gt;</span> predict("평생 함께할 사람은?")<br />
+          진필 → <span class="hl-r">예닮</span> &nbsp; 예닮 → <span class="hl-r">진필</span><br />
+          # seed를 바꿔도 결과는 같습니다.
+        </div>
       </div>
     </section>
 
@@ -112,12 +109,12 @@
 <span class="dim">$ git log --graph --date=short</span>
 
 *   <span class="h">e5f6a7b</span> <span class="dim">(HEAD -&gt; main, </span><span class="tag">tag: v1.0.0</span><span class="dim">)</span>
-<span class="g">|</span><span class="b">\</span>  <span class="date">2026-11-14</span> Merge pull request #1: 평생을 함께하기로 하다
-<span class="g">|</span> <span class="b">*</span> <span class="h">d4e5f6a</span> feat(enge): "yes" 반환 — LGTM, approve
-<span class="g">*</span> <span class="b">|</span> <span class="h">c3d4e5f</span> feat(anga): 프러포즈 PR open
+<span class="g">|</span><span class="b">\</span>  <span class="date">2027-05-15</span> Merge pull request #1: 평생을 함께하기로 하다
+<span class="g">|</span> <span class="b">*</span> <span class="h">d4e5f6a</span> feat(jedam): "yes" 반환 — LGTM, approve
+<span class="g">*</span> <span class="b">|</span> <span class="h">c3d4e5f</span> feat(jinpil): 프러포즈 PR open
 <span class="g">|</span><span class="b">/</span>
 <span class="g">*</span>   <span class="h">b2c3d4e</span> build(deps): 서로를 dependency로 추가
-<span class="g">*</span>   <span class="h">a1b2c3d</span> <span class="date">2024-10-03</span> init: 첫 만남 — repository 생성</pre>
+<span class="g">*</span>   <span class="h">a1b2c3d</span> <time class="date" id="firstMet">2020-03-22</time> init: 첫 만남 — repository 생성</pre>
     </section>
 
     <!-- CI/CD pipeline -->
@@ -128,7 +125,7 @@
 
     <!-- countdown + progress bar -->
     <section id="countdown-sec">
-      <div class="sec">section: <b>deploy countdown</b></div>
+      <div class="sec">section: <b>marriage countdown</b></div>
       <div class="countdown rv">
         <div class="cd-prefix">D-DAY — 예식까지</div>
         <pre class="lcd" id="lcd"></pre>
@@ -149,11 +146,11 @@
       <div class="sec">section: <b>location — venue</b></div>
       <pre class="art fetch rv" id="venue"></pre>
       <div class="btn-row rv">
-        <a class="btn" href="https://map.naver.com/" target="_blank" rel="noopener">naver</a>
-        <a class="btn" href="https://map.kakao.com/" target="_blank" rel="noopener">kakao</a>
+        <a class="btn" href="https://map.naver.com/p/entry/place/1807172929" target="_blank" rel="noopener">naver</a>
+        <a class="btn" href="https://map.kakao.com/link/map/이라운지 서울대점,37.4485278,126.9509466" target="_blank" rel="noopener">kakao</a>
         <button class="btn" id="copyAddr" type="button">cp addr</button>
       </div>
-      <div class="note">// 지하철<br />1호선 / 2호선 시청역<br />5번 출구에서 도보 3분<br /><br />// 버스<br />시청역 또는 덕수궁 하차<br /><br />// 주차 안내<br />건물 지하 주차장 이용<br />자가용 이용 시 무료주차 2시간<br />(주차권 수령 필요)</div>
+      <div class="note">// 지하철<br />2호선 서울대입구역 3번 출구에서 버스로 환승<br /><br />// 버스<br />5511번 또는 5513번을 타고 제2공학관에서 하차<br /><br />// 주차 안내<br />엔지니어하우스 및 교내 주차장 이용</div>
     </section>
 
     <!-- 마음 전하실 곳 -->
@@ -204,29 +201,22 @@
       </div>
     </section>
 
-    <!-- 공유 + 다른 version -->
-    <div class="switch">
-      <button class="share-btn" id="shareBtn" type="button">$ ./share-invite</button>
-      <div class="switch-row">
-        <a href="main.html">🤵👰 일반 버전</a>
-        <a href="developer.html">&lt;/&gt; 개발자 버전</a>
-      </div>
-    </div>
+    <button class="share-btn" id="shareBtn" type="button">$ ./share-invite</button>
 
     <!-- footer -->
     <footer>
       <div class="ft"><span class="p">$</span> sudo insmod marriage.ko</div>
-      <div class="ft"><span class="dim">[11141.110]</span> marriage: loaded ("forever")</div>
-      <div class="ft"><span class="dim">[11141.110]</span> marriage: hearts linked, refcount = ∞</div>
-      <div class="ft"><span class="dim">[11141.110]</span> marriage: thank you for blessing us <span class="heart">♥</span></div>
+      <div class="ft"><span class="dim">[2027.05.15]</span> marriage: loaded ("forever")</div>
+      <div class="ft"><span class="dim">[2027.05.15]</span> marriage: hearts linked, refcount = ∞</div>
+      <div class="ft"><span class="dim">[2027.05.15]</span> marriage: thank you for blessing us <span class="heart">♥</span></div>
       <div class="ft"><span class="p">$</span> sudo rmmod marriage</div>
       <div class="ft"><span class="err">rmmod: ERROR:</span> marriage is in use — <span class="heart">forever</span></div>
     </footer>
   </div>
 </div>
 
-<script src="js/data.js?v=10aad1e8"></script><script src="js/config.js?v=10aad1e8"></script>
-<script src="js/private.js?v=10aad1e8"></script>
-<script src="js/terminal.js?v=10aad1e8"></script>
+<script src="js/data.js?v=c891d9ad"></script><script src="js/config.js?v=c891d9ad"></script>
+<script src="js/private.js?v=c891d9ad"></script>
+<script src="js/terminal.js?v=c891d9ad"></script>
 </body>
 </html>

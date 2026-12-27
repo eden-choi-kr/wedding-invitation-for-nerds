@@ -259,6 +259,8 @@ section { padding: 30px 0 6px; }
 .names .ver { margin-top: 10px; font-size: 11px; color: var(--fg-dim); letter-spacing: 0.2em; }
 .names .when { margin-top: 4px; font-size: 12.5px; color: var(--accent); letter-spacing: 0.06em; }
 
+.names .venue-name { margin-top: 4px; font-size: 13px; color: var(--fg-bright); }
+
 /* ASCII 데이트 사진 (polaroid) */
 .photo-wrap { margin-top: 18px; text-align: center; }
 /* polaroid. frame(+ - | 과 header)은 고정이고, frame 안의 사람 글자(.ppl)만 움직인다.
@@ -355,7 +357,7 @@ section { padding: 30px 0 6px; }
 .body-text .hl { color: var(--accent); }
 .body-text .hl-r { color: var(--rose); }
 .body-text p + p { margin-top: 22px; }
-.body-text .small { font-size: 12px; color: var(--fg-dim); line-height: 2; }
+.body-text .answer { font-size: 21px; font-weight: 700; line-height: 1.5; }
 
 .quote {
   margin: 22px auto 0;
@@ -364,8 +366,7 @@ section { padding: 30px 0 6px; }
   border-left: 2px solid var(--rose);
   text-align: left;
   font-size: 12.5px;
-  font-style: italic;
-  color: var(--fg-dim);
+  color: var(--fg);
 }
 
 .btn-row {
@@ -720,31 +721,10 @@ footer .p { color: var(--fg-bright); }
 footer .heart { color: var(--rose); }
 footer .err { color: var(--err); }
 
-.switch {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 16px 0 22px;
-}
-
-.switch a {
-  padding: 11px 12px;
-  text-decoration: none;
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--fg);
-  border: 1px solid var(--fg-dim);
-  transition: all 0.2s;
-}
-
-.switch a:hover { color: var(--accent); border-color: var(--accent); }
-
-/* 다른 version link. 2열 반반. */
-.switch-row { display: flex; gap: 8px; }
-.switch-row a { flex: 1; white-space: nowrap; }
-
-/* 청첩장 공유 button (amber 포인트로 강조) */
-.switch .share-btn {
+.share-btn {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
   padding: 11px 12px;
   text-align: center;
   font-family: var(--mono);
@@ -756,13 +736,21 @@ footer .err { color: var(--err); }
   transition: all 0.2s;
 }
 
-.switch .share-btn:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.share-btn:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 
 @media (max-width: 400px) {
+  .sec { font-size: clamp(10.5px, 3.25vw, 12.5px); }
   body { font-size: 12px; }
   .art { font-size: 10.5px; }
   .lcd { font-size: 11px; }
   .names .ko { font-size: 18px; }
+}
+
+@media (max-width: 360px) {
+  .statusbar { gap: 4px; font-size: 11px; }
+  .statusbar .sb-right { gap: 5px; }
+  .theme-toggle { padding-inline: 4px; }
+  .progress { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

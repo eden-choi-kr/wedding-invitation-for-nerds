@@ -28,7 +28,11 @@ const W = CONFIG.date;
 const FIRST_COMMIT = CONFIG.firstMet;   // 두 사람이 처음 만난 날. invitation.conf 의 FIRST_MET_AT.
 const pad = (n) => String(n).padStart(2, '0');
 
-const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+// 달력과 예식 시각에는 빌드에서 계산한 한국 날짜를 쓴다. 타이머는 실제 시각을 비교한다.
+const weddingDateISO = document.getElementById('whenLine').dataset.date;
+const [year, monthNumber, weddingDate] = weddingDateISO.split('-').map(Number);
+const month = monthNumber - 1;
+const host = document.getElementById('host').textContent;
 const DAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_EN = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -74,10 +78,10 @@ setInterval(tickClock, 1000);
 /* 04. boot sequence → 본문 노출 */
 
 // kernel version 장식은 예식일에서 만든다. YYYY-MM-DD 를 YY.MM.DD 로 줄인 값이다.
-const KERNEL = `${String(W.getFullYear()).slice(2)}.${pad(W.getMonth() + 1)}.${pad(W.getDate())}`;
+const KERNEL = weddingDateISO.slice(2).replaceAll('-', '.');
 
 const BOOT_LINES = [
-  { t: 'cmd', s: 'ssh guest@' + siteHost() },
+  { t: 'cmd', s: 'ssh guest@' + host },
   { t: 'out', s: `Welcome to wedding-os ${KERNEL} (GNU/Love)` },
   { t: 'out', s: `GNU bash, version ${KERNEL}(1)-release` },
   { t: 'cmd', s: 'bash invite.sh --render' },
@@ -109,14 +113,16 @@ function bootNext() {
   if (line.t === 'cmd') {
     // 명령: 한 글자씩 typing
     const prefix = '$ ';
+    // 하트와 이모지 표시 문자(U+FE0F)를 한 프레임에 입력한다.
+    const chars = line.s.match(/.\uFE0F?/gu);
     let i = 0;
     row.innerHTML = `<span class="ok">${prefix}</span><span class="cur"></span>`;
     const typed = document.createElement('span');
     row.insertBefore(typed, row.lastChild);
 
     (function type() {
-      if (i < line.s.length) {
-        typed.textContent += line.s[i++];
+      if (i < chars.length) {
+        typed.textContent += chars[i++];
         setTimeout(type, 26 + Math.random() * 34);
       } else {
         row.querySelector('.cur').remove();
@@ -149,12 +155,6 @@ const HEART = [
 
 document.getElementById('banner').innerHTML =
   `<span class="heart">${HEART.join('\n')}</span>`;
-
-document.getElementById('whenLine').textContent =
-  `${W.getFullYear()}.${pad(W.getMonth() + 1)}.${pad(W.getDate())} ` +
-  `${DAY_EN[W.getDay()].toUpperCase()} — ${W.getHours() < 12 ? 'AM' : 'PM'} ` +
-  `${W.getHours() % 12 || 12}:${pad(W.getMinutes())}`;
-
 
 /* 05b. ASCII 데이트 사진 (polaroid 안의 커플) */
 
@@ -221,12 +221,13 @@ function sideBySide(logo, info, logoWidth = 13) {
 }
 
 (function renderFetch() {
-  const uptimeDays = Math.floor((Date.now() - FIRST_COMMIT) / 86400000);
+  const initial = person => (person.en || person.initial || '?')[0].toUpperCase();
+  const weekday = DAY_EN[new Date(year, month, weddingDate).getDay()];
 
   const logo = [
     '   __  __   ',
     '  /  \\/  \\  ',
-    ' | M ♥ S  | ',
+    ` | ${esc(initial(CONFIG.people.groom))} ♥ ${esc(initial(CONFIG.people.bride))}  | `,
     '  \\      /  ',
     '   \\    /   ',
     '    \\  /    ',
@@ -234,13 +235,14 @@ function sideBySide(logo, info, logoWidth = 13) {
   ];
 
   const info = [
-    '<span class="v">guest</span>@<span class="v">wedding</span>',
+    `<span class="v">guest</span>@<span class="v">${esc(host)}</span>`,
     '─────────────────────',
-    kv('host', [CONFIG.venue.name, CONFIG.venue.hall].filter(Boolean).join(' ')),
-    kv('date', `${W.getFullYear()}-${pad(W.getMonth() + 1)}-${pad(W.getDate())} (${DAY_EN[W.getDay()]})`),
-    kv('time', `${W.getHours() % 12 || 12}:${pad(W.getMinutes())} KST (${W.getHours() < 12 ? '오전' : '오후'})`),
+    kv('host', CONFIG.venue.name),
+    kv('date', `${weddingDateISO} (${weekday})`),
+    kv('time', document.getElementById('weddingTime').textContent + ' KST'),
     kv('addr', [CONFIG.venue.address, CONFIG.venue.floor].filter(Boolean).join(' ')),
-    kv('uptime', `${uptimeDays}d (since ${FIRST_COMMIT.getFullYear()}-${pad(FIRST_COMMIT.getMonth() + 1)}-${pad(FIRST_COMMIT.getDate())})`),
+    '<span class="k">uptime </span>: <span class="v" id="uptime"></span>',
+    kv('since', document.getElementById('firstMet').textContent),
     kv('kernel', KERNEL),
     kv('shell', '/bin/bash'),
     kv('locale', 'ko_KR.UTF-8'),
@@ -262,14 +264,14 @@ function renderPerson(elId, who, p) {
     `<span class="dim">$ cat /proc/${who}/status</span>`,
     `struct person <span class="k">${who}</span> = {`,
     `  .name    = <span class="v">"${esc(p.name)}"</span>,   <span class="c">/* ${esc(p.en)} */</span>`,
-    `  .parents = { <span class="v">"${esc(p.parents[0])}"</span>, <span class="v">"${esc(p.parents[1])}"</span> },`,
-    `  .rank    = <span class="v">${p.rank}</span>,   <span class="c">/* ${p.rankKo} */</span>`,
-    `  .role    = <span class="v">"${esc(p.role)}"</span>,`,
-    `  .state   = <span class="k">TASK_MARRIED</span>,`,
+    p.parents.length && `  .parents = { ${p.parents.map(name => `<span class="v">"${esc(name)}"</span>`).join(', ')} },`,
+    p.rank && `  .rank    = <span class="v">${esc(p.rank)}</span>,   <span class="c">/* ${esc(p.rankKo)} */</span>`,
+    p.role && `  .role    = <span class="v">"${esc(p.role)}"</span>,`,
+    `  .state   = <span class="k person-state">TASK_ENGAGED</span>,`,
     '};',
     `<span class="c">${esc(p.note)}</span>`,
   ];
-  document.getElementById(elId).innerHTML = lines.join('\n');
+  document.getElementById(elId).innerHTML = lines.filter(Boolean).join('\n');
 }
 
 renderPerson('cardGroom', 'groom', PEOPLE.groom);
@@ -304,7 +306,7 @@ renderPipe(pipeState);
 function runPipeline() {
   PIPE_STEPS.forEach((_, i) => {
     setTimeout(() => {
-      pipeState[i] = i === PIPE_STEPS.length - 1 ? 'run' : 'pass';
+      pipeState[i] = i === PIPE_STEPS.length - 1 && Date.now() < W ? 'run' : 'pass';
       renderPipe(pipeState);
     }, 400 + i * 480);
   });
@@ -341,8 +343,33 @@ const lcdEl = document.getElementById('lcd');
 const cdClockEl = document.getElementById('cdClock');
 const progressEl = document.getElementById('progress');
 
+const uptimeEl = document.getElementById('uptime');
+let lastUptimeDays;
+let deployed;
+
 function tickCountdown() {
-  const diff = Math.max(0, W - new Date());
+  const now = Date.now();
+  const uptimeDays = Math.max(0, Math.floor((now - FIRST_COMMIT) / 86400000));
+  if (lastUptimeDays !== uptimeDays) {
+    uptimeEl.textContent = `${uptimeDays}d`;
+    lastUptimeDays = uptimeDays;
+  }
+
+  const married = now >= W;
+  if (deployed !== married) {
+    deployed = married;
+    document.querySelector('#countdown-sec .sec b').textContent = married ? 'marriage uptime' : 'marriage countdown';
+    document.querySelector('.cd-prefix').textContent = married ? 'D+ — 결혼한 지' : 'D-DAY — 예식까지';
+    document.querySelectorAll('.person-state').forEach(el => {
+      el.textContent = married ? 'TASK_MARRIED' : 'TASK_ENGAGED';
+    });
+    const last = pipeState.length - 1;
+    if (pipeState[last] !== 'wait') {
+      pipeState[last] = married ? 'pass' : 'run';
+      renderPipe(pipeState);
+    }
+  }
+  const diff = Math.abs(W - now);
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor(diff / 3600000) % 24;
   const minutes = Math.floor(diff / 60000) % 60;
@@ -353,7 +380,7 @@ function tickCountdown() {
 
   // progress bar: 첫 만남 → 예식까지 경과 비율
   const total = W - FIRST_COMMIT;
-  const elapsed = Math.min(total, Math.max(0, Date.now() - FIRST_COMMIT));
+  const elapsed = Math.min(total, Math.max(0, now - FIRST_COMMIT));
   const ratio = total > 0 ? elapsed / total : 1;
   const slots = 24;
   const filled = Math.round(ratio * slots);
@@ -369,11 +396,8 @@ setInterval(tickCountdown, 1000);
 /* 10. ASCII 달력 */
 
 (function renderCalendar() {
-  const year = W.getFullYear();
-  const month = W.getMonth();
   const firstWeekday = new Date(year, month, 1).getDay();
   const lastDate = new Date(year, month + 1, 0).getDate();
-  const weddingDate = W.getDate();
 
   const title = `${MONTH_EN[month]} ${year}`;
   const pad2 = Math.floor((21 - title.length) / 2);

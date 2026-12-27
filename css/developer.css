@@ -809,6 +809,8 @@ section + section {
 
 /* 10. 신랑신부 card (couple.yaml) */
 
+.yaml-card [data-field=""] { display: none; }
+
 .yaml-card {
   position: relative;
   overflow: hidden;

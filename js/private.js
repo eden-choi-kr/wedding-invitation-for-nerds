@@ -151,6 +151,10 @@
       return;
     }
 
+    if (accs.length && !Object.values(DATA.accounts).some(list => list.length)) {
+      accs[0].closest('section').hidden = true;
+      return;
+    }
     [].forEach.call(accs, function (c) { gate(c, renderAccounts); });
   }
 
