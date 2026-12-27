@@ -337,12 +337,6 @@ function siteOrigin() {
   return (typeof window !== 'undefined' && window.__ORIGIN__) || location.origin;
 }
 
-/* 현재 환경 domain에서 scheme을 뺀 호스트만. terminal과 개발자 version의 장식 text(ssh, curl)에 쓴다.
-   domain을 hardcoding하지 않기 위한 것이다. */
-function siteHost() {
-  return String(siteOrigin()).replace(/^https?:\/\//, '');
-}
-
 function shareUrl() {
   return siteOrigin() + location.pathname;   // 환경 domain(단일 출처)과 현재 page 경로
 }

@@ -391,7 +391,7 @@ setInterval(tickCountdown, 1000);
 /* 11. 오시는 길 */
 
 document.getElementById('venue').innerHTML = [
-  '<span class="dim">$ curl -s ' + siteHost() + '/api/venue</span>',
+  '<span class="dim">$ curl -s ' + esc(host) + '/api/venue</span>',
   '─────────────────────────────',
   kv('name', CONFIG.venue.name || '', 7),
   kv('hall', CONFIG.venue.hall || '', 7),

@@ -6,4 +6,4 @@ window.__WEDDING__={"at":"2027-05-15T14:00:00+09:00","firstMetAt":"2020-03-22T00
 window.__NAVER_MAP_KEY__="";
 window.__KAKAO_KEY__="";
 window.__GA_ID__="";
-window.__GIFT__="qBLrC4kIZBlCGT5MVBStF8Ievh/QSUgpGFc3BB8T8lqCIoQHhw==";
+window.__GIFT__="DP4P5y3kAP3+/cKo6PDR62biWuN0tSzNtLPb4LP3nrYmzmDrIw==";
