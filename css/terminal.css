@@ -261,48 +261,36 @@ section { padding: 30px 0 6px; }
 
 .names .venue-name { margin-top: 4px; font-size: 13px; color: var(--fg-bright); }
 
-/* ASCII 데이트 사진 (polaroid) */
-.photo-wrap { margin-top: 18px; text-align: center; }
-/* polaroid. frame(+ - | 과 header)은 고정이고, frame 안의 사람 글자(.ppl)만 움직인다.
-   frame을 ASCII로 그리는 이유는 terminal.js의 renderPhoto()에 적어 두었다.
-   CLI나 dot게임처럼 딱딱 끊어지게 살짝 앉았다 일어난다.
-   step-end는 보간 없이 스냅하므로 낮은 FPS처럼 보인다. */
-.photo {
-  line-height: 1.35;
-  color: var(--fg-dim);
-}
-/* polaroid는 30칸 폭이라 .art 기본(12px/mobile 10.5px)에선 좁게 보인다 → 키운다.
-   .art.photo(0,2,0)로 기본 .art와 mobile @media .art(0,1,0)를 모두 덮는다. ASCII frame이라 어떤 크기든 정렬 유지. */
-.art.photo { font-size: 15px; }
-.photo .ppl {
-  color: var(--fg-bright);
-  position: relative;                       /* top 으로 살짝 내렸다 올렸다 (frame은 그대로) */
-  animation: char-bob 1.2s step-end infinite;
-}
-.photo .hk { color: var(--rose); text-shadow: 0 0 9px rgba(255, 120, 160, 0.6); }
-/* 운명의 붉은 실. step-end 스냅으로 낮은 FPS처럼 붉었다 흐려진다. */
-.photo .thread {
-  color: #ff2d4f;
-  text-shadow: 0 0 10px rgba(255, 45, 79, 0.85);
-  animation: thread-blink 0.9s step-end infinite;
+/* 터미널 사진 창 */
+.photo-wrap {
+  max-width: 384px;
+  margin: 20px auto 0;
+  border: 1px solid var(--fg-dim);
+  padding: 0 6px 6px;
 }
 
-/* step-end: 각 keyframe 값을 다음 keyframe까지 '유지'하다 점프 → 보간 없이 딱딱 끊김(저FPS) */
-@keyframes char-bob {
-  0%  { top: 0; }      /* 서 있음 */
-  50% { top: 3px; }    /* 살짝 앉음(아래로) */
-}
-@keyframes thread-blink {
-  0%  { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-.photo .cap-in { color: var(--accent); }
-.photo-cap {
-  margin-top: 8px;
-  font-size: 12px;
+.photo-wrap figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed var(--fg-dim);
   color: var(--fg-dim);
+  font-size: 12px;
 }
-.photo-cap b { color: var(--cyan); }
+
+.photo-wrap figcaption span:first-child { color: var(--accent); }
+
+.photo-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-ascii-theme='amber'] .photo-wrap img {
+  filter: sepia(1) saturate(1.9) brightness(.95);
+}
 
 /* neofetch / struct 색상 */
 .fetch .k { color: var(--accent); }
@@ -320,9 +308,7 @@ section { padding: 30px 0 6px; }
 .gitlog .dim { color: var(--fg-dim); }
 
 /* 달력 */
-/* 달력과 사진 block은 가운데로 둔다. pre 내부 정렬은 그대로 유지한다. */
-.cal,
-.photo {
+.cal {
   width: max-content;
   max-width: 100%;
   margin-left: auto;

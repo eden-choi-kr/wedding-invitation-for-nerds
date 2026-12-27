@@ -156,51 +156,6 @@ const HEART = [
 document.getElementById('banner').innerHTML =
   `<span class="heart">${HEART.join('\n')}</span>`;
 
-/* 05b. ASCII 데이트 사진 (polaroid 안의 커플) */
-
-(function renderPhoto() {
-  const INNER = 28;
-  const padIn = (s) => s + ' '.repeat(Math.max(0, INNER - s.length));
-  // frame도 ASCII(+ - |)로 그린다. box드로잉(─│┌)은 JetBrains Mono에 glyph가 없어
-  // system font로 fallback되며 폭이 ASCII와 달라져(기기별로 크게) 테두리가 어긋난다.
-  const bar = (l, r) => l + '-'.repeat(INNER) + r;
-
-  // frame 내부도 ASCII만 써서 정렬을 보존한다.
-  // 좌: 신랑(턱시도 + 톱햇 ,===. + 보타이 =), 우: 신부(플라워 베일 .ooo. + V넥 + 드레스 :::)
-  // 가운데 ______(6칸)는 두 사람을 잇는 '운명의 붉은 실'.
-  const body = [
-    '',
-    '           ( <3 )',
-    '       ___',
-    '      [___]      .ooo.',
-    '      (^_^)      (^_^)',
-    '      /|=|\\______/|V|\\',
-    '       | |       /:::\\',
-    '      _/ \\_     /:::::\\',
-    '',
-  ];
-
-  const header = ' our_wedding.jpg'.padEnd(INNER - 6) + '[_][o]'; // 정확히 28칸
-
-  // 테두리/header는 기본색(dim), 본문 줄은 bright(.ppl)로 감싼다.
-  const lines = [
-    esc(bar('+', '+')),
-    esc('|' + header + '|'),
-    esc(bar('+', '+')),
-    ...body.map((b) => '|<span class="ppl">' + esc(padIn(b)) + '</span>|'),
-    esc(bar('+', '+')),
-  ];
-
-  // token 강조: heart rose / 붉은 실 red / 파일명 accent
-  const html = lines.join('\n')
-    .replace(/&lt;3/g, '<span class="hk">&lt;3</span>')
-    .replace(/_{6}/g, '<span class="thread">______</span>')
-    .replace(/our_wedding\.jpg/g, '<span class="cap-in">our_wedding.jpg</span>');
-
-  document.getElementById('photo').innerHTML = html;
-})();
-
-
 /* 06. weddingfetch */
 
 /** key와 value 한 줄. key는 amber, value는 bright 색으로 준다. */
